@@ -12,6 +12,7 @@ format:
 ### Column {width=20%}
 
 #### Métricas 1
+
 **41.75%**  
 Taxa de abstenção
 
@@ -26,7 +27,6 @@ Distrito com menor abstenção
 ### Column {width=50%}
 
 #### Mapa Principal
-Mapa Principal Aqui.
 
 <div id="mapa1" style="height:300px;"></div>
 

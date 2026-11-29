@@ -4,9 +4,9 @@ Site: https://pittachuu.github.io/PCM-TP4/elections_dashboard_53912_53797/dashbo
 
 ## Autores
 
-* **Eduardo Navalho - 53797**
+- **Eduardo Navalho - 53797**
 
-* **Gabriel Siopa - 53912**
+- **Gabriel Siopa - 53912**
 
 ## Instruções de Execução:
 
@@ -14,9 +14,9 @@ Site: https://pittachuu.github.io/PCM-TP4/elections_dashboard_53912_53797/dashbo
 
 Para visualizar e compilar este dashboard, certifica-te de que tens instalado:
 
-* [Quarto CLI](https://quarto.org/)
+- [Quarto CLI](https://quarto.org/)
 
-* Um navegador web (Chrome, Firefox, Edge, Safari)
+- Um navegador web (Chrome, Firefox, Edge, Safari)
 
 ### Como Compilar e Executar:
 
@@ -28,37 +28,37 @@ Para visualizar e compilar este dashboard, certifica-te de que tens instalado:
 
    ```
    quarto render dashboard.qmd
-   
+
    ```
 
-   *Alternativamente, se estiveres a utilizar o **RStudio** ou **VS Code**, basta clicar no botão **Render**.*
+   _Alternativamente, se estiveres a utilizar o **RStudio** ou **VS Code**, basta clicar no botão **Render**._
 
 3. **Visualizar no Navegador:**
    Após a compilação, será gerado o ficheiro `dashboard.html`. Abre este ficheiro diretamente no teu navegador ou utiliza o comando preview do Quarto:
 
    ```
    quarto preview dashboard.qmd
-   
+
    ```
 
 ## Descrição das Funcionalidades Implementadas:
 
 ### 1. Métricas Gerais (Coluna Esquerda)
 
-* **Taxa de Abstenção:** 
+- **Taxa de Abstenção:**
 
-* **Total de Inscritos:** 
+- **Total de Inscritos:**
 
-* **Destaques Regionais:** 
+- **Destaques Regionais:**
 
 ### 2. Visualizações Cartográficas (Coluna Central)
 
-* **Mapa Geral de Resultados:** 
+- **Mapa Geral de Resultados:**
 
-* **Filtro Dinâmico por Partido:** 
+- **Filtro Dinâmico por Partido:**
 
 ### 3. Tabelas de Dados e Estatísticas (Coluna Direita)
 
-* **Tabela de Votação por Partido:**
+- **Tabela de Votação por Partido:**
 
-* **Tabela de Distribuição por Distrito:**
+- **Tabela de Distribuição por Distrito:**
