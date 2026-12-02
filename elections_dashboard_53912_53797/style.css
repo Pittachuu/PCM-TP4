@@ -9,40 +9,30 @@
 }
 
 .card[data-full-screen="true"] .tabela-partidos {
-  max-width: 700px;
+  max-width: 600px;
   margin: 0 auto;
 }
 
-/* Tabela de partidos */
 .tabela-partidos table {
-  /* width: largura da tabela. 100% ocupa a largura toda do cartão */
   width: 100%;
-  /* border-collapse: junta as linhas das células numa só, sem espaços entre elas */
   border-collapse: collapse;
 }
 
 .tabela-partidos th {
-  /* background-color: cor de fundo da célula */
   background-color: #6a6fc4;
-  /* color: cor do texto */
   color: white;
-  /* text-align: alinhamento do texto (left = à esquerda) */
   text-align: left;
-  /* padding: espaço entre o texto e o limite da célula (8px em cima e em baixo, 12px nos lados) */
   padding: 8px 12px;
-  /* position: sticky e top: 0 prendem o cabeçalho no topo quando se faz scroll */
   position: sticky;
   top: 0;
 }
 
 .tabela-partidos td {
   padding: 8px 12px;
-  /* border-bottom: linha por baixo da célula (espessura, tipo e cor) */
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   color: white;
 }
 
-/* A 2.ª coluna (votos) fica alinhada à direita */
 .tabela-partidos th:last-child {
   text-align: right;
 }
@@ -51,7 +41,6 @@
   text-align: right;
 }
 
-/* Tabela no cartão expandido: texto escuro sobre fundo branco */
 .card[data-full-screen="true"] .tabela-partidos td {
   color: #212529;
   border-bottom: 1px solid #dee2e6;
@@ -59,4 +48,58 @@
 
 .card[data-full-screen="true"] .tabela-partidos strong {
   color: #212529;
+}
+
+.tabela-partidos thead th.distrito {
+  background-color: #4a4fa3;
+  text-align: left;
+  font-size: 18px;
+}
+
+.tabela-partidos th {
+  line-height: 24px;
+}
+
+.tabela-partidos thead tr:nth-child(2) th {
+  top: 40px;
+}
+
+.card[data-full-screen="true"] label {
+  color: #212529;
+}
+
+.bslib-grid:has(> .metrica) {
+  grid-template-rows: repeat(3, 180px) !important;
+  align-content: space-between !important;
+}
+
+.metrica {
+  background: var(--bs-primary) !important;
+  border: none !important;
+  color: white;
+}
+
+.metrica .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.metrica .bi {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.metrica-titulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.metrica-valor {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
