@@ -132,7 +132,7 @@ mainMap = {
       const vencedor = votosPorDistrito(distrito)[0]?.partido;
       return {
         color: "#4b4b4b",
-        weight: 1,
+        weight: 10,
         fillColor: getPartyColors()[vencedor] || "#b3afafab",
         fillOpacity: 0.7
       };
