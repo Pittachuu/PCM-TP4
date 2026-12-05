@@ -4,9 +4,13 @@ format:
   dashboard:
     theme: quartz
     css: style.css
+    logo: images/icon.png
     nav-buttons: []
     orientation: columns
     scrolling: true
+    include-in-header:
+      text: |
+        <link rel="icon" type="image/png" href="images/icon.png">
 ---
 ```{ojs}
 //| output: false
@@ -187,11 +191,11 @@ function convertByParty() {
 flareData = convertByParty()
 ```
 
-# Stats
+# Stats {orientation="rows"}
 
-## Column {width=20%}
+## Row {height=180px}
 
-## Column {width=20%}
+### Column {width=33%}
 
 ::: {.card .metrica expandable="false"}
 
@@ -207,6 +211,8 @@ ${abstencao.toFixed(2)}%
 
 :::
 
+### Column {width=34%}
+
 ::: {.card .metrica expandable="false"}
 
 []{.bi .bi-people}
@@ -220,6 +226,8 @@ ${results.Inscritos.Total.toLocaleString("pt-PT")}
 :::
 
 :::
+
+### Column {width=33%}
 
 ::: {.card .metrica expandable="false"}
 
@@ -235,9 +243,9 @@ ${menorAbstencao}
 
 :::
 
-## Column {width=45%}
+## Row
 
-### Mapa Principal
+### Column {width=60%}
 
 ```{ojs}
 //| echo: false
@@ -264,7 +272,7 @@ mainMap = {
       const vencedor = votosPorDistrito(distrito)[0]?.partido;
       return {
         color: "#4b4b4b",
-        weight: 10,
+        weight: 2,
         fillColor: getPartyColors()[vencedor] || "#b3afafab",
         fillOpacity: 0.7
       };
@@ -285,7 +293,66 @@ mainMap = {
 }
 ```
 
-### Mapa com Filtro de Partido
+### Column {width=40%}
+
+```{ojs}
+//| echo: false
+//| title: "Tabela de Partidos"
+//| height: 580px
+
+// Tabela de votos por partido para o distrito escolhido
+tabelaDistritos2 = {
+  const nome = nomeDistrito(selectedDistrito);
+  const dados = votosPorDistrito(nome);
+  const total = results["Votos Val. Exp. (VVE)"][nome];
+
+  return html`<div class="tabela-partidos">
+    <table>
+      <thead>
+        <tr><th colspan="4" class="distrito">${nome}</th></tr>
+        <tr>
+          <th>Partido</th>
+          <th style="text-align: center;">Votos</th>
+          <th style="text-align: center;">%</th>
+          <th style="text-align: center;">Distribuição</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${dados.map(d => {
+          const percentagem = total > 0 ? d.votos / total * 100 : 0;
+          const cor = getPartyColors()[d.partido] || "#b3afaf";
+
+          return html`<tr>
+            <td>
+              <span style="color: ${cor}">●</span>
+              ${d.partido}
+            </td>
+
+            <td style="text-align: right;">
+              ${d.votos.toLocaleString("pt-PT")}
+            </td>
+
+            <td style="text-align: right;">
+              ${percentagem.toFixed(2)}%
+            </td>
+
+            <td>
+              <div style="width: 100%; background: rgba(255,255,255,0.15); border-radius: 4px;">
+                <div style="width: ${percentagem}%; height: 10px; background: ${cor}; border-radius: 4px;">
+                </div>
+              </div>
+            </td>
+          </tr>`;
+        })}
+      </tbody>
+    </table>
+  </div>`;
+}
+```
+
+## Row
+
+### Column {width=60%}
 
 ```{ojs}
 //| echo: false
@@ -346,38 +413,8 @@ partyMap = {
 }
 ```
 
-## Column {width=35%}
 
-### Tabela de Partidos
-
-```{ojs}
-//| echo: false
-//| title: "Tabela de Partidos"
-//| height: 580px
-
-// Tabela de votos por partido para o distrito escolhido
-tabelaDistritos2 = {
-  const nome = nomeDistrito(selectedDistrito);
-  const dados = votosPorDistrito(nome);
-
-   return html`<div class="tabela-partidos">
-    <table>
-      <thead>
-        <tr><th colspan="2" class="distrito">${nome}</th></tr>
-        <tr><th>Partido</th><th>votos</th></tr>
-      </thead>
-      <tbody>
-        ${dados.map(d => html`<tr>
-          <td>${d.partido}</td>
-          <td>${d.votos.toLocaleString("pt-PT")}</td>
-        </tr>`)}
-      </tbody>
-    </table>
-  </div>`;
-}
-```
-
-### Tabela de Distritos
+### Column {width=40%}
 
 ```{ojs}
 //| echo: false
@@ -387,18 +424,48 @@ tabelaDistritos2 = {
 // Tabela de votos por distrito para o partido escolhido
 tabelaDistritos = {
   const dados = partyVotesByDistrict(selectedPartido);
+  const cor = getPartyColors()[selectedPartido] || "#b3afaf";
 
   return html`<div class="tabela-partidos">
     <table>
       <thead>
-        <tr><th colspan="2" class="distrito">${selectedPartido}</th></tr>
-        <tr><th>Distrito</th><th>votos</th></tr>
+        <tr>
+          <th colspan="4" class="distrito">
+            <span style="color: ${cor}">●</span>
+            ${selectedPartido}
+          </th>
+        </tr>
+        <tr>
+          <th>Distrito</th>
+          <th style="text-align: center;">Votos</th>
+          <th style="text-align: center;">%</th>
+          <th style="text-align: center;">Distribuição</th>
+        </tr>
       </thead>
       <tbody>
-        ${dados.map(d => html`<tr>
-          <td>${d.distrito}</td>
-          <td>${d.votos.toLocaleString("pt-PT")}</td>
-        </tr>`)}
+        ${dados.map(d => {
+          const total = results["Votos Val. Exp. (VVE)"][d.distrito];
+          const percentagem = total > 0 ? d.votos / total * 100 : 0;
+
+          return html`<tr>
+            <td>${d.distrito}</td>
+
+            <td style="text-align: right;">
+              ${d.votos.toLocaleString("pt-PT")}
+            </td>
+
+            <td style="text-align: right;">
+              ${percentagem.toFixed(2)}%
+            </td>
+
+            <td>
+              <div style="width: 100%; background: rgba(255,255,255,0.15); border-radius: 4px;">
+                <div style="width: ${percentagem}%; height: 10px; background: ${cor}; border-radius: 4px;">
+                </div>
+              </div>
+            </td>
+          </tr>`;
+        })}
       </tbody>
     </table>
   </div>`;
@@ -491,12 +558,55 @@ sunburst = {
       .attr("r", radius)
       .attr("fill", "none")
       .attr("pointer-events", "all")
+      .style("cursor", "pointer")
       .on("click", clicked);
+
+  const centro = svg.append("g")
+      .attr("text-anchor", "middle")
+      .attr("pointer-events", "none")
+      .attr("fill", "currentColor");
+
+  const centroNome = centro.append("text")
+      .attr("y", -45)
+      .attr("font-size", "24px")
+      .attr("font-weight", "bold");
+
+  const centroVotos = centro.append("text")
+      .attr("y", 0)
+      .attr("font-size", "34px")
+      .attr("font-weight", "bold");
+
+  const centroPercentagem = centro.append("text")
+      .attr("y", 35)
+      .attr("font-size", "22px");
+
+  const centroInfo = centro.append("text")
+      .attr("y", 70)
+      .attr("font-size", "14px");
+
+  //Updates the information present on the middle of the sunburst graph
+  function atualizarCentro(d) {
+    const percentagem = d.value / root.value * 100;
+
+    centroNome
+        .attr("font-size", d.data.name.length > 16 ? "20px" : "24px")
+        .text(d.data.name);
+
+    centroVotos.text(d.value.toLocaleString("pt-PT"));
+
+    centroPercentagem.text(percentagem.toFixed(2) + "%");
+
+    centroInfo.text(d === root ? "Seleciona um partido" : "Clica para voltar");
+  }
+
+  atualizarCentro(root);
 
   // Handle zoom on click.
   function clicked(event, p) {
     parent.datum(p.parent || root);
 
+    atualizarCentro(p);
+        
     root.each(d => d.target = {
       x0: Math.max(0, Math.min(1, (d.x0 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
       x1: Math.max(0, Math.min(1, (d.x1 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
@@ -539,7 +649,6 @@ sunburst = {
     const y = (d.y0 + d.y1) / 2 * radius;
     return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`;
   }
-
   return svg.node();
 }
 ```
