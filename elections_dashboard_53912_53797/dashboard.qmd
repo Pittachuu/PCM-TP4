@@ -16,11 +16,9 @@ format:
 //| output: false
 //| echo: false
 
-// Importar dados
 geo = FileAttachment("data/ContinenteDistritos_geo.geojson").json()
 results = FileAttachment("data/legislativas1.json").json()
 
-// Importar bibliotecas
 html`<link rel="stylesheet" href="https:/unpkg.com/leaflet@1.9.4/dist/leaflet.css" >`
 ```
 
@@ -28,7 +26,6 @@ html`<link rel="stylesheet" href="https:/unpkg.com/leaflet@1.9.4/dist/leaflet.cs
 //| echo: false
 //| output: false
 
-// Cores dos partidos
 function getPartyColors() {
   return {
     "PS": "#ff0000",
@@ -140,10 +137,10 @@ viewof selectedPartido = Inputs.select(getPartidos(), {
 //| echo: false
 //| output: false
 
-// 1. Taxa de abstenção nacional
+// Taxa de abstenção nacional
 abstencao = 100 - (results.Votantes.Total / results.Inscritos.Total * 100)
 
-// 2. Distrito com menor abstenção
+// Distrito com menor abstenção
 function encontrarMenorAbstencao() {
   let menorTaxa = 100;
   let distritoMenor = "";
@@ -161,7 +158,6 @@ function encontrarMenorAbstencao() {
   return distritoMenor;
 }
 
-// Guarda o resultado da função numa variável
 menorAbstencao = encontrarMenorAbstencao()
 ```
 
@@ -584,7 +580,7 @@ sunburst = {
       .attr("y", 70)
       .attr("font-size", "14px");
 
-  //Updates the information present on the middle of the sunburst graph
+  //Atualiza a informação no centro do Sunburst
   function atualizarCentro(d) {
     const percentagem = d.value / root.value * 100;
 
